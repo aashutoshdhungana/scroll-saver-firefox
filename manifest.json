@@ -1,9 +1,9 @@
 {
   "manifest_version": 3,
-  "name": "Scroll Save",
+  "name": "Scroll Save - PDF and Web",
   "version": "0.1.0",
   "description": "Saves and restores scroll position for each page.",
-  "permissions": ["storage"],
+  "permissions": ["storage", "tabs", "webNavigation" ],
   "action": {
     "default_title": "Scroll Save",
     "default_popup": "popup.html"
@@ -18,7 +18,14 @@
   "browser_specific_settings": {
     "gecko": {
       "id": "scroll-save@nameless.local",
-      "strict_min_version": "109.0"
+        "data_collection_permissions": {
+          "required": [
+             "websiteContent"
+          ],
+          "optional": [
+             "technicalAndInteraction"
+          ]
+         }
     }
   }
 }

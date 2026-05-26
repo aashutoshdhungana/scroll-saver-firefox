@@ -3,7 +3,7 @@ const SAVE_DEBOUNCE_MS = 200;
 const RESTORE_RETRY_MS = 200;
 const MAX_RESTORE_RETRIES = 20;
 const scrollKey = `scroll:${location.origin}${location.pathname}${location.search}`;
-const settingsKey = "settings";
+const enabledKey = `enabled:${location.origin}${location.pathname}${location.search}`;
 
 let saveTimer = null;
 let restoreAttempts = 0;
@@ -122,8 +122,8 @@ function attachListeners() {
 
 async function syncEnabledState() {
   try {
-    const result = await storage.get(settingsKey);
-    enabled = Boolean(result[settingsKey]?.enabled);
+    const result = await storage.get(enabledKey);
+    enabled = Boolean(result[enabledKey]);
 
     if (!enabled) {
       return;
@@ -137,11 +137,11 @@ async function syncEnabledState() {
 }
 
 browser.storage.onChanged.addListener((changes, areaName) => {
-  if (areaName !== "local" || !changes[settingsKey]) {
+  if (areaName !== "local" || !changes[enabledKey]) {
     return;
   }
 
-  enabled = Boolean(changes[settingsKey].newValue?.enabled);
+  enabled = Boolean(changes[enabledKey].newValue);
 
   if (enabled) {
     attachListeners();
