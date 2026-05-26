@@ -1,0 +1,24 @@
+{
+  "manifest_version": 3,
+  "name": "Scroll Save",
+  "version": "0.1.0",
+  "description": "Saves and restores scroll position for each page.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Scroll Save",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "scroll-save@nameless.local",
+      "strict_min_version": "109.0"
+    }
+  }
+}
