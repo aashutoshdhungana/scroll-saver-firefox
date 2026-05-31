@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Scroll Save - PDF and Web",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Saves and restores scroll position for each page.",
   "permissions": ["storage", "tabs", "webNavigation" ],
   "action": {
