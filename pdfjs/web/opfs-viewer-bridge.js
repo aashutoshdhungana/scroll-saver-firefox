@@ -20,18 +20,18 @@ document.addEventListener("webviewerloaded", async () => {
       const file = event.target.files[0];
       if (!file) return;
 
-      const uniqueId = encodeURIComponent(file.name);
+      const encodedFileName = encodeURIComponent(file.name);
 
       const reader = new FileReader();
       reader.onload = async (e) => {
         const arrayBuffer = e.target.result;
 
         // 1. Write file to OPFS
-        await saveToOPFS(uniqueId, arrayBuffer);
+        await saveToOPFS(file.name, arrayBuffer);
 
         // 2. Secretly update the URL bar without a hard page reload
         // This makes the current page instantly bookmarkable!
-        const newUrl = `${window.location.pathname}?id=${uniqueId}`;
+        const newUrl = `${window.location.pathname}?id=${encodedFileName}`;
         window.history.replaceState({ path: newUrl }, "", newUrl);
 
         // 3. Hide the overlay and open the PDF
@@ -39,7 +39,7 @@ document.addEventListener("webviewerloaded", async () => {
         PDFViewerApplication.open({ data: new Uint8Array(arrayBuffer) });
 
         // 4. Initialize scroll listeners for this new file
-        initScrollTracking(uniqueId);
+        initScrollTracking(encodedFileName);
       };
       reader.readAsArrayBuffer(file);
     });
